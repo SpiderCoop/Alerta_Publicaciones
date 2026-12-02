@@ -19,11 +19,16 @@ def filtrar_publicaciones_dof(nombre_publicacion: str, enlace: str) -> bool:
 
     # Establecemos como primer criterio de filtrado expresiones regulares que identifiquen publicaciones relevantes del DOF relacionadas con el sector financiero
 
-    patron_institucion = re.compile(
+    patron_institucion_bancaria = re.compile(
         r"(banca|financiera|institución crediticia|instituciones de crédito)",
         re.IGNORECASE,
     )
 
+    patron_institucion_redes = re.compile(
+        r"(redes de medios de disposición|cámaras de compensación)",
+        re.IGNORECASE,
+    )
+    
     patron_regulacion = re.compile(r"(circular única de bancos)", re.IGNORECASE)
 
     patron_buen_fin = re.compile(r"(buen fin)", re.IGNORECASE)
@@ -39,7 +44,8 @@ def filtrar_publicaciones_dof(nombre_publicacion: str, enlace: str) -> bool:
         return False
 
     resultado = (
-        patron_institucion.search(nombre_publicacion)
+        patron_institucion_bancaria.search(nombre_publicacion)
+        or patron_institucion_redes.search(nombre_publicacion)
         or patron_regulacion.search(nombre_publicacion)
         or patron_buen_fin.search(nombre_publicacion)
         or patron_otros.search(nombre_publicacion)
