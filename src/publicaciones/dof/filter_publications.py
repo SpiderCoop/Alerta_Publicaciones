@@ -28,7 +28,7 @@ def filtrar_publicaciones_dof(nombre_publicacion: str, enlace: str) -> bool:
         r"(redes de medios de disposición|cámaras de compensación)",
         re.IGNORECASE,
     )
-    
+
     patron_regulacion = re.compile(r"(circular única de bancos)", re.IGNORECASE)
 
     patron_buen_fin = re.compile(r"(buen fin)", re.IGNORECASE)
